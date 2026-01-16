@@ -1,0 +1,263 @@
+/* Global Variables & Reset */
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #0f0c29, #302b63, #24243e);
+    -fx-font-family: 'Segoe UI', sans-serif;
+    -fx-text-fill: white;
+}
+
+/* Glassmorphism Panel */
+.glass-pane {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 20, 0, 0, 10);
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: rgba(20, 20, 30, 0.6);
+    -fx-background-radius: 0 20 20 0;
+    -fx-padding: 20;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #a0a0a0;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+}
+
+/* Modern Inputs */
+.text-field, .password-field {
+    -fx-background-color: rgba(0, 0, 0, 0.3);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #888;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-padding: 10;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #6C63FF;
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Action Button */
+.action-button {
+    -fx-background-color: #6C63FF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(108, 99, 255, 0.4), 10, 0, 0, 4);
+}
+
+.action-button:hover {
+    -fx-background-color: #7B72FF;
+}
+
+/* Headers */
+.h1 { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; }
+.h2 { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e0e0e0; }
+
+.card-label { -fx-font-size: 12px; -fx-text-fill: #aaa; }
+.card-value { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; }
+
+/* Table View Styling */
+.table-view {
+    -fx-background-color: transparent;
+}
+.table-view .column-header-background {
+    -fx-background-color: rgba(255,255,255,0.1);
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+.table-row-cell:odd {
+    -fx-background-color: rgba(255,255,255,0.02);
+}
+.table-row-cell:selected {
+    -fx-background-color: rgba(108, 99, 255, 0.3);
+}
+.table-cell {
+    -fx-text-fill: white;
+}
+
+/* --- NEW: List View (Recent Activity) Fix --- */
+.list-view {
+    -fx-background-color: transparent; /* Removes the white box */
+    -fx-control-inner-background: transparent; /* Removes internal white background */
+    -fx-background-insets: 0;
+    -fx-padding: 5;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 5 10;
+}
+
+/* Adds a slight alternating color to make rows readable */
+.list-cell:even {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: rgba(108, 99, 255, 0.2);
+    -fx-cursor: hand;
+}
+
+.chart-pie-label { -fx-fill: white; }
+
+.combo-box-popup .list-view {
+    -fx-background-color: #24243e; /* Solid dark color matching the theme */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 5);
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+    -fx-padding: 10;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #6C63FF; /* Highlight color on hover */
+    -fx-text-fill: white;
+}
+
+/* --- FIX: Recent Activity No Scroll --- */
+/* Hides the scrollbar track and thumb for the specific list class */
+.no-scroll-list .scroll-bar:vertical {
+    -fx-pref-width: 0;
+    -fx-opacity: 0;
+}
+.no-scroll-list .scroll-bar {
+    -fx-background-color: transparent;
+}
+/* Removes the empty white box if the list is shorter than the area */
+.no-scroll-list .virtual-flow {
+    -fx-background-color: transparent;
+}
+
+/* --- FIX: ComboBox Popup Background (Applies to Categories AND Months) --- */
+/* This ensures the dropdown list is dark grey/blue instead of transparent/white */
+.combo-box-popup .list-view {
+    -fx-background-color: #24243e;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 5);
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+    -fx-padding: 10;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #6C63FF;
+    -fx-text-fill: white;
+}
+
+/* --- FIX: Bright Grey Chart Title --- */
+.chart-title {
+    -fx-text-fill: #eeeeee; /* Very bright grey */
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* --- Modern Progress Bar --- */
+.custom-progress-bar .track {
+    -fx-background-color: rgba(255, 255, 255, 0.1); /* Dark track */
+    -fx-background-radius: 10;
+}
+
+.custom-progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, #29C7AC, #34e89e); /* Mint Green Gradient */
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(41, 199, 172, 0.4), 10, 0, 0, 0);
+}
+
+/* Better spacing for text inside the insights card */
+.glass-pane Label {
+    -fx-line-spacing: 5;
+}
+
+/* --- Modern Slider Styling --- */
+.slider .track {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 5;
+}
+
+.slider .thumb {
+    -fx-background-color: #6C63FF;
+    -fx-background-radius: 50%;
+    -fx-effect: dropshadow(three-pass-box, rgba(108, 99, 255, 0.4), 10, 0, 0, 0);
+    -fx-pref-width: 15;
+    -fx-pref-height: 15;
+}
+
+.slider .thumb:hover {
+    -fx-background-color: #8880ff;
+    -fx-cursor: hand;
+}
+
+.slider .axis {
+    -fx-tick-label-fill: #888;
+    -fx-font-size: 10px;
+}
+
+/* --- FIX: ComboBox Main Button Styling --- */
+.combo-box-base {
+    -fx-background-color: rgba(0, 0, 0, 0.3); /* Dark background */
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.2); /* Subtle border */
+    -fx-border-radius: 10;
+}
+
+/* The text inside the main button */
+.combo-box-base .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+}
+
+/* The arrow icon on the right */
+.combo-box-base .arrow {
+    -fx-background-color: white;
+}
+
+.combo-box-base .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* Hover effect for the main button */
+.combo-box-base:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-cursor: hand;
+}
+
+/* --- FIX: Empty Table Placeholder Text --- */
+.table-view .placeholder .label {
+    -fx-text-fill: white; /* White text */
+    -fx-font-size: 14px;
+    -fx-opacity: 0.7; /* Slight transparency so it's not too distracting */
+}
